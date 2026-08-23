@@ -1,11 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
 import { useTranslations } from "next-intl";
+import { Maximize2 } from "lucide-react";
 
 // Mux Player（HLS.js同梱で数百KB）は動画を実際に開いたときだけ読み込む。
 // 静的importにすると全ページの初期バンドルに乗ってしまうため動的importにする。
 const MuxPlayer = dynamic(() => import("@mux/mux-player-react"), { ssr: false });
+import type MuxPlayerElement from "@mux/mux-player";
 import { PillBadge } from "@/components/ui/PillBadge";
 import { MetaChip } from "@/components/ui/MetaChip";
 import { Button } from "@/components/ui/Button";
@@ -15,10 +18,40 @@ import { ShareButton } from "@/components/tracks/ShareButton";
 import { categoryColor, categoryLabel, formatDuration, genreLabel, r2Url } from "@/lib/utils";
 import type { Track } from "@/lib/types";
 
+// iOS Safariの<video>は標準のrequestFullscreenを持たず、代わりにこの独自APIでネイティブ全画面再生に入る。
+type IosVideoElement = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
 // TrackModal（一覧上のオーバーレイ）と /works/[slug]（個別共有ページ）の
 // 両方から使う、トラック1件ぶんの中身。チラムのラップ（背景・閉じるボタン等）は呼び出し側の責務。
 export function TrackDetail({ track }: { track: Track }) {
   const t = useTranslations("WorksPage.modal");
+  const muxPlayerRef = useRef<MuxPlayerElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  function handleFullscreen() {
+    if (muxPlayerRef.current) {
+      void muxPlayerRef.current.requestFullscreen();
+      return;
+    }
+    const video = videoRef.current as IosVideoElement | null;
+    if (!video) return;
+    if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    } else {
+      void video.requestFullscreen();
+    }
+  }
+
+  const fullscreenButton = (
+    <button
+      type="button"
+      onClick={handleFullscreen}
+      aria-label={t("fullscreen")}
+      className="absolute top-3 right-3 z-10 w-10 h-10 bg-cream border-[3px] border-black rounded-full flex items-center justify-center hover:bg-sun transition-colors"
+    >
+      <Maximize2 size={18} />
+    </button>
+  );
 
   return (
     <>
@@ -27,23 +60,29 @@ export function TrackDetail({ track }: { track: Track }) {
       ) : track.mp3Path ? (
         <AudioPlayer src={r2Url(track.mp3Path)} track={track} />
       ) : track.muxPlaybackId ? (
-        <div className="aspect-video overflow-hidden rounded-2xl border-[3px] border-black bg-black">
+        <div className="relative aspect-video overflow-hidden rounded-2xl border-[3px] border-black bg-black">
           <MuxPlayer
+            ref={muxPlayerRef}
             playbackId={track.muxPlaybackId}
             streamType="on-demand"
             accentColor="#ff2d87"
             metadata={{ video_title: track.titleEn }}
             style={{ width: "100%", height: "100%" }}
           />
+          {fullscreenButton}
         </div>
       ) : track.mediaUrl && track.mediaKind === "video" ? (
-        <video
-          controls
-          preload="none"
-          playsInline
-          className="aspect-video w-full rounded-2xl border-[3px] border-black bg-black object-cover"
-          src={track.mediaUrl}
-        />
+        <div className="relative aspect-video overflow-hidden rounded-2xl border-[3px] border-black bg-black">
+          <video
+            ref={videoRef}
+            controls
+            preload="none"
+            playsInline
+            className="h-full w-full object-contain"
+            src={track.mediaUrl}
+          />
+          {fullscreenButton}
+        </div>
       ) : track.mediaUrl ? (
         <AudioPlayer src={track.mediaUrl} track={track} />
       ) : (

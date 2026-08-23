@@ -161,7 +161,8 @@
       "client": "CLIENT",
       "artist": "ARTIST",
       "share": "Share",
-      "linkCopied": "Copied!"
+      "linkCopied": "Copied!",
+      "fullscreen": "Fullscreen"
     },
     "cta": {
       "badge": "WANT MORE?",

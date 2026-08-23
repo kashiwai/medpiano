@@ -161,7 +161,8 @@
       "client": "CLIENT",
       "artist": "ARTIST",
       "share": "リンクをシェア",
-      "linkCopied": "コピーしました！"
+      "linkCopied": "コピーしました！",
+      "fullscreen": "全画面表示"
     },
     "cta": {
       "badge": "WANT MORE?",
