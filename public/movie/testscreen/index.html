@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>それでも、青春は鳴り止まない — 全話</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --line:#262a33; --text:#e9ebf0; --sub:#9aa1ad;
+    --accent:#7fb6ff; --accent-weak:#1d2a3d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.6}
+  header{padding:20px 24px 8px;max-width:1400px;margin:0 auto}
+  header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em}
+  header p{margin:4px 0 0;color:var(--sub);font-size:13px}
+  main{max-width:1400px;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px}
+  @media (max-width:1000px){main{grid-template-columns:1fr}}
+  .stage{min-width:0}
+  video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+  .now{margin-top:14px}
+  .now .no{color:var(--accent);font-size:13px;font-weight:700}
+  .now h2{margin:2px 0 6px;font-size:20px}
+  .now p{margin:0;color:var(--sub);font-size:14px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  button{font:inherit;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);
+    border-radius:6px;padding:7px 14px;cursor:pointer}
+  button:hover{border-color:#3a4150}
+  button:disabled{opacity:.4;cursor:default}
+  label.toggle{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;margin-left:auto;cursor:pointer}
+  .list{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 120px);overflow:auto;padding-right:4px}
+  @media (max-width:1000px){.list{max-height:none}}
+  .item{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:8px;border-radius:8px;border:1px solid transparent;
+    background:transparent;text-align:left;cursor:pointer;color:inherit;width:100%}
+  .item:hover{background:var(--panel)}
+  .item.active{background:var(--accent-weak);border-color:#2f4a6e}
+  .thumb{position:relative}
+  .thumb img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;display:block}
+  .thumb .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);font-size:11px;padding:1px 5px;border-radius:3px}
+  .thumb .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);border-radius:0 0 0 5px}
+  .meta .no{font-size:12px;color:var(--accent);font-weight:700}
+  .meta .t{font-size:14px;font-weight:600;margin:1px 0 2px}
+  .meta .s{font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .err{margin-top:10px;color:#ffb4b4;font-size:14px;display:none}
+  footer{max-width:1400px;margin:0 auto;padding:0 24px 30px;color:var(--sub);font-size:12px}
+  kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>それでも、青春は鳴り止まない</h1>
+  <p>全10話＋エンディング ／ 右の一覧から見たい話を選んでください　<a href="/movie/testscreen/api/logout" style="color:#9aa1ad;font-size:12px;margin-left:12px">ログアウト</a></p>
+</header>
+<main>
+  <section class="stage">
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="err" id="err">動画を読み込めませんでした。時間をおいてページを再読み込みしてください。続く場合はログインし直してください。</div>
+    <div class="now">
+      <div class="no" id="nowNo"></div>
+      <h2 id="nowTitle"></h2>
+      <p id="nowSummary"></p>
+    </div>
+    <div class="controls">
+      <button id="prev">前の話</button>
+      <button id="next">次の話</button>
+      <button id="restart">最初から再生</button>
+      <label class="toggle"><input type="checkbox" id="auto" checked> 終わったら次の話へ</label>
+    </div>
+  </section>
+  <nav class="list" id="list" aria-label="話の一覧"></nav>
+</main>
+<footer>キーボード操作：<kbd>Space</kbd> 再生・一時停止 ／ <kbd>N</kbd> 次の話 ／ <kbd>P</kbd> 前の話 ／ <kbd>F</kbd> 全画面</footer>
+
+<script>
+// 話の一覧（動画ファイルはこのページと同じフォルダに置く）
+const EPISODES = [
+  {no:"第1話", title:"それでも、走り出す", file:"/movie/testscreen/api/video?i=0", poster:"/movie/testscreen/posters/p1.jpg",
+   summary:"心臓の持病を隠したまま、主人公はカラーガード部への入部を決める。体育館の出口で出会ったのは、タオルを首にかけた隼人。"},
+  {no:"第2話", title:"汗の匂いと「また明日」", file:"/movie/testscreen/api/video?i=1", poster:"/movie/testscreen/posters/p2.jpg",
+   summary:"揃わない旗、昼休みの冷やかし、コンビニからの帰り道。振り返らずに言った隼人の「また明日」。"},
+  {no:"第3話", title:"夕陽の踊り場、はじまりの翳り", file:"/movie/testscreen/api/video?i=2", poster:"/movie/testscreen/posters/p3.jpg",
+   summary:"夕陽に染まる踊り場での告白。けれど練習が激しくなるほど、隼人の返事は遠くなっていく。"},
+  {no:"第4話", title:"朝の光と、音だけが正直だった", file:"/movie/testscreen/api/video?i=3", poster:"/movie/testscreen/posters/p4.jpg",
+   summary:"目を閉じて音だけを聞いたとき、初めて全員の旗が揃う。廊下ですれ違う隼人は、一度もこちらを見ない。"},
+  {no:"第5話", title:"合宿の夜、世界がやさしい", file:"/movie/testscreen/api/video?i=4", poster:"/movie/testscreen/posters/p5.jpg",
+   summary:"炎天下の合宿。四人部屋の夜、主人公は「怖いんだ、本当は」と打ち明ける。帰りのバスで届いた一通の通知。"},
+  {no:"第6話", title:"それでも、手放さなかった", file:"/movie/testscreen/api/video?i=5", poster:"/movie/testscreen/posters/p6.jpg",
+   summary:"全国大会で金賞。その日の踊り場で、隼人は短く別れを告げる。泣きながらも、主人公の足は止まらない。"},
+  {no:"第7話", title:"画面の向こうのお兄さん", file:"/movie/testscreen/api/video?i=6", poster:"/movie/testscreen/posters/p7.jpg",
+   summary:"二年生の春。SNSで知り合った大学生カナタと初めて会う。夜の駅前で、主人公は自分で「帰ります」と言う。"},
+  {no:"第8話", title:"夕焼けの教室と、やさしい先輩", file:"/movie/testscreen/api/video?i=7", poster:"/movie/testscreen/posters/p8.jpg",
+   summary:"生徒会で出会った副会長のレイ。水族館の青い光の中で恋を確かめるが、彼は卒業したら連絡できないと告げる。"},
+  {no:"第9話", title:"春がもう一度はじまる", file:"/movie/testscreen/api/video?i=8", poster:"/movie/testscreen/posters/p9.jpg",
+   summary:"三年生の春。レイとの穏やかな別れと、毎朝の電車で隣に立つシュン。夕焼けの公園で差し出された手作り弁当。"},
+  {no:"第10話", title:"夏はまだ途中", file:"/movie/testscreen/api/video?i=9", poster:"/movie/testscreen/posters/p10.jpg",
+   summary:"最後の夏。心臓のことをシュンに打ち明け、四人は最後の全国大会の舞台へ。桜の校門で物語は完結する。"},
+  {no:"エンディング", title:"鳴り止まない青春", file:"/movie/testscreen/api/video?i=10", poster:"/movie/testscreen/posters/p11.jpg",
+   summary:"四人の最後の公演。主題歌「鳴り止まない青春」とともに、エンドクレジット。"},
+];
+
+const $ = (id) => document.getElementById(id);
+const player = $("player"), list = $("list");
+const KEY_LAST = "seishun_last", KEY_POS = "seishun_pos";
+let current = 0;
+
+function fmt(sec){ if(!isFinite(sec)) return ""; const m=Math.floor(sec/60), s=Math.floor(sec%60); return m+":"+String(s).padStart(2,"0"); }
+function loadPos(){ try{ return JSON.parse(localStorage.getItem(KEY_POS)||"{}"); }catch(e){ return {}; } }
+function savePos(i,t,d){ const p=loadPos(); p[i]={t,d}; try{ localStorage.setItem(KEY_POS, JSON.stringify(p)); }catch(e){} }
+
+// 一覧を作る
+EPISODES.forEach((ep,i)=>{
+  const b=document.createElement("button");
+  b.className="item"; b.type="button"; b.dataset.i=i;
+  b.innerHTML = `<div class="thumb"><img src="${ep.poster}" alt=""><span class="dur" id="dur${i}"></span><span class="bar" id="bar${i}" style="width:0"></span></div>
+    <div class="meta"><div class="no">${ep.no}</div><div class="t">${ep.title}</div><div class="s">${ep.summary}</div></div>`;
+  b.addEventListener("click", ()=> play(i, true));
+  list.appendChild(b);
+  // 長さを先に読む
+  const v=document.createElement("video"); v.preload="metadata"; v.src=ep.file;
+  v.addEventListener("loadedmetadata", ()=>{ $("dur"+i).textContent=fmt(v.duration); });
+});
+
+function refreshBars(){
+  const p=loadPos();
+  EPISODES.forEach((_,i)=>{ const r=p[i]; $("bar"+i).style.width = r && r.d ? Math.min(100, r.t/r.d*100)+"%" : "0"; });
+}
+
+function play(i, autoplay, resume){
+  current=i; const ep=EPISODES[i];
+  $("err").style.display="none";
+  player.src=ep.file; player.poster=ep.poster;
+  $("nowNo").textContent=ep.no; $("nowTitle").textContent=ep.title; $("nowSummary").textContent=ep.summary;
+  document.querySelectorAll(".item").forEach(el=>el.classList.toggle("active", Number(el.dataset.i)===i));
+  $("prev").disabled = i===0; $("next").disabled = i===EPISODES.length-1;
+  document.title = ep.no+"「"+ep.title+"」— それでも、青春は鳴り止まない";
+  try{ localStorage.setItem(KEY_LAST, String(i)); }catch(e){}
+  if(resume){ const r=loadPos()[i]; if(r && r.t>5 && r.d && r.t < r.d-5){ player.addEventListener("loadedmetadata", ()=>{ player.currentTime=r.t; }, {once:true}); } }
+  if(autoplay){ player.play().catch(()=>{}); }
+  document.querySelector(`.item[data-i="${i}"]`)?.scrollIntoView({block:"nearest"});
+}
+
+player.addEventListener("timeupdate", ()=>{ if(player.duration){ savePos(current, player.currentTime, player.duration); $("bar"+current).style.width = Math.min(100, player.currentTime/player.duration*100)+"%"; } });
+player.addEventListener("ended", ()=>{ savePos(current, player.duration, player.duration); if($("auto").checked && current < EPISODES.length-1) play(current+1, true); });
+player.addEventListener("error", ()=>{ $("err").style.display="block"; });
+$("prev").addEventListener("click", ()=>{ if(current>0) play(current-1, true); });
+$("next").addEventListener("click", ()=>{ if(current<EPISODES.length-1) play(current+1, true); });
+$("restart").addEventListener("click", ()=>{ player.currentTime=0; player.play().catch(()=>{}); });
+document.addEventListener("keydown", (e)=>{
+  if(e.target.tagName==="INPUT") return;
+  if(e.key===" "){ e.preventDefault(); player.paused ? player.play() : player.pause(); }
+  else if(e.key==="n"||e.key==="N"){ $("next").click(); }
+  else if(e.key==="p"||e.key==="P"){ $("prev").click(); }
+  else if(e.key==="f"||e.key==="F"){ player.requestFullscreen?.(); }
+});
+
+refreshBars();
+const last = parseInt(localStorage.getItem(KEY_LAST)||"0",10);
+play(isNaN(last)?0:Math.min(last, EPISODES.length-1), false, true);
+</script>
+</body>
+</html>
