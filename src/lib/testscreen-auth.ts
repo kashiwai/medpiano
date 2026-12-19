@@ -4,6 +4,17 @@ export const TESTSCREEN_BASE = "/movie/testscreen";
 export const TESTSCREEN_COOKIE = "testscreen_auth";
 export const TESTSCREEN_COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30日
 
+// 2本目の試写ページ（冤罪 全8話）。合言葉と署名の秘密は 1 本目と同じものを使い、
+// ログインの記録（Cookie）はページごとに分ける（Path が別なので互いに送られない）
+export const TESTSCREEN2_BASE = "/movie/testscreen02";
+export const TESTSCREEN2_COOKIE = "testscreen02_auth";
+
+// パスワードで守る試写ページの一覧（ミドルウェアが使う）
+export const TESTSCREENS = [
+  { base: TESTSCREEN_BASE, cookie: TESTSCREEN_COOKIE },
+  { base: TESTSCREEN2_BASE, cookie: TESTSCREEN2_COOKIE },
+] as const;
+
 const encoder = new TextEncoder();
 
 export async function testscreenToken(): Promise<string | null> {
@@ -34,6 +45,11 @@ export async function isTestscreenAuthed(cookieValue: string | undefined): Promi
   return expected !== null && safeEqual(cookieValue, expected);
 }
 
-export function testscreenCookie(value: string, maxAge: number): string {
-  return `${TESTSCREEN_COOKIE}=${value}; Path=${TESTSCREEN_BASE}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+export function testscreenCookie(
+  value: string,
+  maxAge: number,
+  base: string = TESTSCREEN_BASE,
+  name: string = TESTSCREEN_COOKIE,
+): string {
+  return `${name}=${value}; Path=${base}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }

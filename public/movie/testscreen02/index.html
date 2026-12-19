@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>冤罪 INJUSTICE — 全8話</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --line:#262a33; --text:#e9ebf0; --sub:#9aa1ad;
+    --accent:#e0b64a; --accent-weak:#2a2416;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.6}
+  header{padding:20px 24px 8px;max-width:1400px;margin:0 auto}
+  header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em}
+  header p{margin:4px 0 0;color:var(--sub);font-size:13px}
+  header details{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+  header summary{cursor:pointer;color:var(--accent)}
+  header li{color:var(--sub);line-height:1.8}
+  main{max-width:1400px;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr) 340px;gap:24px}
+  @media (max-width:1100px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr)}.list{grid-column:1 / -1}}
+  @media (max-width:760px){main{grid-template-columns:1fr}}
+  video{width:100%;aspect-ratio:9/16;max-height:78vh;background:#000;border-radius:8px;display:block}
+  .now .no{color:var(--accent);font-size:13px;font-weight:700}
+  .now h2{margin:2px 0 6px;font-size:20px}
+  .now p{margin:0;color:var(--sub);font-size:14px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  button{font:inherit;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);
+    border-radius:6px;padding:7px 14px;cursor:pointer}
+  button:hover{border-color:#3a4150}
+  button:disabled{opacity:.4;cursor:default}
+  label.toggle{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;cursor:pointer}
+  .fixes{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;align-self:start}
+  .fixes h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+  .fix{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:8px 6px;border-radius:6px;font-size:13px;line-height:1.5}
+  .fix:hover{background:#22262e}
+  .fix .t{color:var(--accent);min-width:40px;font-variant-numeric:tabular-nums}
+  .tag{font-size:11px;padding:1px 6px;border-radius:4px;height:fit-content;white-space:nowrap}
+  .tag.新規{background:#2d4a7a}.tag.追加{background:#2f6b4f}.tag.作り直し{background:#7a5a1f}.tag.差し替え{background:#5b3f7a}.tag.削除{background:#7a2f2f}
+  .list{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+  @media (max-width:1100px){.list{max-height:none}}
+  .item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:8px;border-radius:8px;border:1px solid transparent;
+    background:transparent;text-align:left;cursor:pointer;color:inherit;width:100%}
+  .item:hover{background:var(--panel)}
+  .item.active{background:var(--accent-weak);border-color:#5a4a20}
+  .thumb{position:relative}
+  .thumb img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:5px;display:block}
+  .thumb .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);border-radius:0 0 0 5px}
+  .meta .no{font-size:12px;color:var(--accent);font-weight:700}
+  .meta .ok{font-size:11px;color:#6fd39b;border:1px solid #2f6b4f;border-radius:10px;padding:0 6px;margin-left:6px}
+  .meta .s{font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta .d{font-size:11px;color:var(--sub)}
+  .err{margin-top:10px;color:#ffb4b4;font-size:14px;display:none}
+  footer{max-width:1400px;margin:0 auto;padding:0 24px 30px;color:var(--sub);font-size:12px}
+  kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>冤罪 INJUSTICE</h1>
+  <p>全8話（編集完了・試写用）／ 右の一覧から見たい話を選んでください。「直したところ」の時刻を押すと、その場面から再生します。　<a href="/movie/testscreen02/api/logout" style="color:#9aa1ad;font-size:12px;margin-left:12px">ログアウト</a></p>
+  <details><summary>全話で共通して直したこと</summary><ul><li>第1話の最初にロゴのジングル（MEDPIANO → MIKATA-Studio → SoloptiLink-AI → 暗転）を追加</li><li>各話の冒頭を「前の話のダイジェスト → タイトルロゴ → 本編」に組み直し（話の途中にあったロゴは外しました）</li><li>人物の顔の止め絵に語りを重ねていた所を全部削除（口と声がずれて見える原因でした）</li><li>崩れていた台詞の場面を作り直し（第1・2・3・7話）</li><li>話を分かりやすくする場面を追加（全19場面）と、初登場の人物・場所の字幕</li><li>全話の音量をそろえる</li></ul></details>
+</header>
+<main>
+  <section class="stage">
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="err" id="err">動画を読み込めませんでした。ページを開き直すか、もう一度ログインしてください。</div>
+    <div class="controls">
+      <button id="prev" type="button">◀ 前の話</button>
+      <button id="restart" type="button">最初から</button>
+      <button id="next" type="button">次の話 ▶</button>
+      <label class="toggle"><input type="checkbox" id="auto" checked> 次の話を自動で再生</label>
+    </div>
+    <div class="now" style="margin-top:12px"><div class="no" id="nowNo"></div><h2 id="nowTitle"></h2><p id="nowSummary"></p></div>
+  </section>
+  <section class="fixes"><h3>直したところ（押すとその場面から再生）</h3><div id="fixlist"></div></section>
+  <section class="list" id="list"></section>
+</main>
+<footer>キー操作：<kbd>スペース</kbd> 再生・一時停止　<kbd>N</kbd> 次の話　<kbd>P</kbd> 前の話　<kbd>F</kbd> 全画面</footer>
+<script>
+const EPISODES = [
+ {
+  "no": "第1話",
+  "len": "5:19",
+  "summary": "冒頭は作品全体の予告。逮捕から、娘と母の会話、取調室まで。",
+  "file": "/movie/testscreen02/api/video?i=0",
+  "poster": "/movie/testscreen02/posters/p1.jpg",
+  "fixes": [
+   [
+    0,
+    "新規",
+    "ロゴのジングル（MEDPIANO → MIKATA-Studio → SoloptiLink-AI → 暗転）"
+   ],
+   [
+    17.0,
+    "新規",
+    "冒頭：作品全体の予告（語りつき）→ タイトルロゴ"
+   ],
+   [
+    161.5,
+    "追加",
+    "自宅の台所・娘と母の会話（口のずれの原因だった直前の止め絵の語りを削除）"
+   ],
+   [
+    235.8,
+    "追加",
+    "取調室（黒木と村山）"
+   ],
+   [
+    275.9,
+    "作り直し",
+    "取調室の後半「村山さん、受け取っていないものは…」（名前の崩れと、同じ台詞の重複を解消）"
+   ],
+   [
+    292.4,
+    "追加",
+    "引き：玄関"
+   ]
+  ]
+ },
+ {
+  "no": "第2話",
+  "len": "7:14",
+  "summary": "書き換えられた調書。料亭の榊原とグレイ。弁護士・真壁が引き受ける。",
+  "file": "/movie/testscreen02/api/video?i=1",
+  "poster": "/movie/testscreen02/posters/p2.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第1話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    87.9,
+    "作り直し",
+    "料亭の榊原とグレイ「あの記者も、黙らせる」"
+   ],
+   [
+    107.9,
+    "追加",
+    "特捜部長の部屋（部長の字幕つき）"
+   ],
+   [
+    151.0,
+    "追加",
+    "検事・浅野が玲子に会いに来る（説明の場面）"
+   ],
+   [
+    176.0,
+    "追加",
+    "真壁法律事務所（弁護を引き受ける）"
+   ]
+  ]
+ },
+ {
+  "no": "第3話",
+  "len": "7:36",
+  "summary": "冬木のうその証言。鑑定データが7分で消される。録音の反撃。",
+  "file": "/movie/testscreen02/api/video?i=2",
+  "poster": "/movie/testscreen02/posters/p3.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第2話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    60.4,
+    "追加",
+    "新聞社の屋上（記者・林）"
+   ],
+   [
+    121.5,
+    "追加",
+    "聴取室（冬木の任意聴取の前夜）"
+   ],
+   [
+    246.3,
+    "作り直し",
+    "鑑定データが消される場面（「ご主人に不利な話を」に修正。2本の良い所をつなぎ）"
+   ],
+   [
+    384.5,
+    "差し替え",
+    "夜の打ち合わせ「今夜だけが最後のチャンス」"
+   ]
+  ]
+ },
+ {
+  "no": "第4話",
+  "len": "6:34",
+  "summary": "証拠の採用、黒木の裏切りの証言、有罪判決。",
+  "file": "/movie/testscreen02/api/video?i=3",
+  "poster": "/movie/testscreen02/posters/p4.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第3話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    121.5,
+    "追加",
+    "判決前夜の接見室"
+   ],
+   [
+    156.5,
+    "追加",
+    "料亭"
+   ],
+   [
+    263.9,
+    "追加",
+    "判決後の真壁の説明「証拠から外されました…控訴します」"
+   ],
+   [
+    294.8,
+    "削除",
+    "グレイの「村山は刑務所に入った」（話と合わないため切り取り）"
+   ]
+  ]
+ },
+ {
+  "no": "第5話",
+  "len": "6:17",
+  "summary": "グレイが差し出す金の流れ。元財務省の諸田が口を開く。",
+  "file": "/movie/testscreen02/api/video?i=4",
+  "poster": "/movie/testscreen02/posters/p5.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第4話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    112.9,
+    "追加",
+    "村山家のリビング・昼（控訴中・保釈中）"
+   ],
+   [
+    298.1,
+    "追加",
+    "夜道・諸田の電話"
+   ]
+  ]
+ },
+ {
+  "no": "第6話",
+  "len": "6:53",
+  "summary": "諸田の事故。グレイへ偽の情報を流す作戦。",
+  "file": "/movie/testscreen02/api/video?i=5",
+  "poster": "/movie/testscreen02/posters/p6.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第5話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    108.3,
+    "追加",
+    "諸田の通夜"
+   ],
+   [
+    268.5,
+    "追加",
+    "夜の自宅"
+   ],
+   [
+    383.6,
+    "追加",
+    "引き：カフェの奥・グレイの電話"
+   ]
+  ]
+ },
+ {
+  "no": "第7話",
+  "len": "7:34",
+  "summary": "グレイの肉声、空港での攻防、三つの原本。村山は再び拘置所へ。",
+  "file": "/movie/testscreen02/api/video?i=6",
+  "poster": "/movie/testscreen02/posters/p7.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第6話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    29.6,
+    "作り直し",
+    "真壁事務所「ネバダの資金は、榊原のもとへ」（「お金」の崩れを解消）"
+   ],
+   [
+    244.8,
+    "追加",
+    "空港の後・真壁事務所"
+   ],
+   [
+    324.9,
+    "追加",
+    "再収監の前夜・自宅"
+   ],
+   [
+    425.0,
+    "追加",
+    "引き：拘置所の門の前"
+   ]
+  ]
+ },
+ {
+  "no": "最終話",
+  "len": "8:53",
+  "summary": "取引を持ちかける男。控訴審の判決。最後はNG集と英語のエンディングクレジット。",
+  "file": "/movie/testscreen02/api/video?i=7",
+  "poster": "/movie/testscreen02/posters/p8.jpg",
+  "fixes": [
+   [
+    0.0,
+    "新規",
+    "冒頭：第7話のダイジェスト → タイトルロゴ"
+   ],
+   [
+    152.8,
+    "差し替え",
+    "検察審査会・黒木の証言"
+   ],
+   [
+    242.9,
+    "追加",
+    "取調室・特捜部長"
+   ],
+   [
+    312.0,
+    "削除",
+    "裁判所の場面の終わりに重なっていたエンディング曲を外し、生成時の音だけに"
+   ],
+   [
+    318.0,
+    "追加",
+    "無罪のあと・自宅の玄関"
+   ],
+   [
+    353.0,
+    "新規",
+    "エンディング（約3分）：名場面とNG集、英語のクレジット、出演者一覧、ロゴ、曲「裁きの国」"
+   ]
+  ]
+ }
+];
+
+const $ = (id) => document.getElementById(id);
+const player = $("player"), list = $("list");
+const KEY_LAST = "enzai_last", KEY_POS = "enzai_pos";
+let current = 0;
+
+function fmt(sec){ if(!isFinite(sec)) return ""; const m=Math.floor(sec/60), s=Math.floor(sec%60); return m+":"+String(s).padStart(2,"0"); }
+function loadPos(){ try{ return JSON.parse(localStorage.getItem(KEY_POS)||"{}"); }catch(e){ return {}; } }
+function savePos(i,t,d){ const p=loadPos(); p[i]={t,d}; try{ localStorage.setItem(KEY_POS, JSON.stringify(p)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+// 一覧を作る
+EPISODES.forEach((ep,i)=>{
+  const b=document.createElement("button");
+  b.className="item"; b.type="button"; b.dataset.i=i;
+  b.innerHTML = `<div class="thumb"><img src="${ep.poster}" alt=""><span class="bar" id="bar${i}" style="width:0"></span></div>
+    <div class="meta"><div class="no">${esc(ep.no)}<span class="ok">編集完了</span></div><div class="d">長さ ${esc(ep.len)}・直したところ ${ep.fixes.length}か所</div><div class="s">${esc(ep.summary)}</div></div>`;
+  b.addEventListener("click", ()=> play(i, true));
+  list.appendChild(b);
+});
+
+function refreshBars(){
+  const p=loadPos();
+  EPISODES.forEach((_,i)=>{ const r=p[i]; $("bar"+i).style.width = r && r.d ? Math.min(100, r.t/r.d*100)+"%" : "0"; });
+}
+
+function showFixes(i){
+  const box=$("fixlist"); box.innerHTML="";
+  EPISODES[i].fixes.forEach(([t,kind,text])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="fix";
+    b.innerHTML=`<span class="t">${fmt(t)}</span><span class="tag ${esc(kind)}">${esc(kind)}</span><span>${esc(text)}</span>`;
+    b.addEventListener("click", ()=>{ player.currentTime=t; player.play().catch(()=>{}); });
+    box.appendChild(b);
+  });
+}
+
+function play(i, autoplay, resume){
+  current=i; const ep=EPISODES[i];
+  $("err").style.display="none";
+  player.src=ep.file; player.poster=ep.poster;
+  $("nowNo").textContent=ep.no; $("nowTitle").textContent="冤罪　"+ep.no; $("nowSummary").textContent=ep.summary;
+  showFixes(i);
+  document.querySelectorAll(".item").forEach(el=>el.classList.toggle("active", Number(el.dataset.i)===i));
+  $("prev").disabled = i===0; $("next").disabled = i===EPISODES.length-1;
+  document.title = ep.no+" — 冤罪 INJUSTICE";
+  try{ localStorage.setItem(KEY_LAST, String(i)); }catch(e){}
+  if(resume){ const r=loadPos()[i]; if(r && r.t>5 && r.d && r.t < r.d-5){ player.addEventListener("loadedmetadata", ()=>{ player.currentTime=r.t; }, {once:true}); } }
+  if(autoplay){ player.play().catch(()=>{}); }
+  document.querySelector(`.item[data-i="${i}"]`)?.scrollIntoView({block:"nearest"});
+}
+
+player.addEventListener("timeupdate", ()=>{ if(player.duration){ savePos(current, player.currentTime, player.duration); $("bar"+current).style.width = Math.min(100, player.currentTime/player.duration*100)+"%"; } });
+player.addEventListener("ended", ()=>{ savePos(current, player.duration, player.duration); if($("auto").checked && current < EPISODES.length-1) play(current+1, true); });
+player.addEventListener("error", ()=>{ $("err").style.display="block"; });
+$("prev").addEventListener("click", ()=>{ if(current>0) play(current-1, true); });
+$("next").addEventListener("click", ()=>{ if(current<EPISODES.length-1) play(current+1, true); });
+$("restart").addEventListener("click", ()=>{ player.currentTime=0; player.play().catch(()=>{}); });
+document.addEventListener("keydown", (e)=>{
+  if(e.target.tagName==="INPUT") return;
+  if(e.key===" "){ e.preventDefault(); player.paused ? player.play() : player.pause(); }
+  else if(e.key==="n"||e.key==="N"){ $("next").click(); }
+  else if(e.key==="p"||e.key==="P"){ $("prev").click(); }
+  else if(e.key==="f"||e.key==="F"){ player.requestFullscreen?.(); }
+});
+
+refreshBars();
+const last = parseInt(localStorage.getItem(KEY_LAST)||"0",10);
+play(isNaN(last)?0:Math.min(last, EPISODES.length-1), false, true);
+</script>
+</body>
+</html>

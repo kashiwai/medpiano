@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  TESTSCREEN2_BASE,
+  TESTSCREEN2_COOKIE,
+  TESTSCREENS,
   TESTSCREEN_BASE,
   TESTSCREEN_COOKIE,
   isTestscreenAuthed,
@@ -60,5 +63,18 @@ describe("testscreen-auth", () => {
     expect(cookie).toContain("Secure");
     expect(cookie).toContain("SameSite=Lax");
     expect(testscreenCookie("", 0)).toContain("Max-Age=0");
+  });
+
+  it("試写ページ 2 の Cookie は 2 のページの中だけで有効で、1 本目とは名前も範囲も別", () => {
+    const cookie = testscreenCookie("abc", 60, TESTSCREEN2_BASE, TESTSCREEN2_COOKIE);
+    expect(cookie).toContain(`${TESTSCREEN2_COOKIE}=abc`);
+    expect(cookie).toContain(`Path=${TESTSCREEN2_BASE}`);
+    expect(cookie).toContain("HttpOnly");
+    expect(TESTSCREEN2_COOKIE).not.toBe(TESTSCREEN_COOKIE);
+    expect(TESTSCREEN2_BASE.startsWith(`${TESTSCREEN_BASE}/`)).toBe(false);
+  });
+
+  it("パスワードで守るページの一覧に 1 本目と 2 本目が入っている", () => {
+    expect(TESTSCREENS.map((s) => s.base)).toEqual([TESTSCREEN_BASE, TESTSCREEN2_BASE]);
   });
 });
